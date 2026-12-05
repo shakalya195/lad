@@ -18,11 +18,12 @@
 - Framework is Angular.
 - No `.bolt/prompt` present; no authoritative user instructions stored.
 - Git is blocked in the workspace; external code must arrive via a fetchable public URL or pasted/uploaded files.
-- User supplied `https://github.com/your-username/ladfoundation`, which is a placeholder URL and returned 404 — the real repo location is still unknown. Assistant asked for the actual GitHub URL (public) or pasted/uploaded component files (`.ts`, `.html`, `.css` under `src`).
+- Repo `https://github.com/shakalya195/ladfoundation` is public and was successfully fetched, but is essentially empty: single `main` branch, one "Initial commit", containing only `README.md` (StackBlitz link), `.gitignore`, and `.env` (two Supabase settings — intentionally not copied; workspace has its own). No `src`, components, HTML, CSS, or other branches exist.
+- No `.bolt/prompt` present; no authoritative user instructions stored.
 
 ## Open questions & assumptions
 
-- What is the real URL of the `ladfoundation` repo, and is it public? (Last answer was a placeholder; awaiting correction.)
-- If the repo is private, will the user paste or upload the component files instead?
-- Does the repo include related services, modules, styles, or dependencies that must come along with the components?
+- Where is the actual component code? Possibilities raised to user: (1) code exists only locally and was never pushed (`git add/commit/push` needed), (2) code lives in a different repo (e.g., a StackBlitz-created one under `shakalya195`), (3) code is in a private repo — in which case user must paste or upload files.
+- Does the project include related services, modules, styles, or dependencies that must come along with the components?
+- The `.env` Supabase keys suggest the original project uses Supabase; backend wiring may need porting alongside components (unconfirmed).
 - Assumption: target is this existing Angular app; all components will be wired into its module/routing and kept building.
