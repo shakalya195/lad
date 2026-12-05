@@ -2,28 +2,30 @@
 
 ## Product intent & audience
 
-- User is migrating Angular components from an external repo named `ladfoundation` into this workspace; repo name suggests a foundation/nonprofit (possibly related to "LAD"), but purpose is unconfirmed.
-- User wants **all** components copied over, not a subset.
+- Building a foundation/nonprofit website (project `ladfoundation`, owner `shakalya195`) in Angular; user originally wanted to migrate components from an external repo, but no external component code exists.
+- User pivoted: "proceed with whatever you can fetch, rest I'll build here. Make sure routes are there." Assistant created a clean routed foundation shell; user will build remaining pages/components here, page by page.
+- Site pages/routes established: Home `/`, About `/about`, Programs `/programs`, Contact `/contact`.
 
 ## Brand personality & voice
 
-- Not yet established.
+- Nonprofit/foundation tone implied; not explicitly established.
 
 ## Visual design & UX direction
 
-- Not yet established; may inherit from components in the `ladfoundation` repo once available.
+- Clean green-accented design suited to a foundation/nonprofit; top nav bar with foundation name and route links (active page highlighted); footer included; responsive/mobile-friendly layout.
+- Each page uses placeholder text marking where user content goes; lazy-loaded route pages for performance.
 
 ## Decisions, constraints & rationale
 
-- Framework is Angular.
-- No `.bolt/prompt` present; no authoritative user instructions stored.
-- Git is blocked in the workspace; external code must arrive via a fetchable public URL or pasted/uploaded files.
-- Repo `https://github.com/shakalya195/ladfoundation` is public and was successfully fetched, but is essentially empty: single `main` branch, one "Initial commit", containing only `README.md` (StackBlitz link), `.gitignore`, and `.env` (two Supabase settings — intentionally not copied; workspace has its own). No `src`, components, HTML, CSS, or other branches exist.
-- No `.bolt/prompt` present; no authoritative user instructions stored.
+- Framework: Angular.
+- Git blocked in workspace; external code must come via public URL or pasted/uploaded files.
+- Investigation concluded there is nothing to migrate: `ladfoundation` repo is empty (README with StackBlitz link, `.gitignore`, `.env` with two Supabase settings — not copied; workspace has its own). The user's other repo `lad` (updated same day, StackBlitz-created) turned out to be a mirror of this workspace itself, including these notes.
+- Unknown routes redirect to Home (wildcard route) instead of erroring.
+- App builds successfully; treat this shell as the base and add user components into existing routes.
+- No `.bolt/prompt` present.
 
 ## Open questions & assumptions
 
-- Where is the actual component code? Possibilities raised to user: (1) code exists only locally and was never pushed (`git add/commit/push` needed), (2) code lives in a different repo (e.g., a StackBlitz-created one under `shakalya195`), (3) code is in a private repo — in which case user must paste or upload files.
-- Does the project include related services, modules, styles, or dependencies that must come along with the components?
-- The `.env` Supabase keys suggest the original project uses Supabase; backend wiring may need porting alongside components (unconfirmed).
-- Assumption: target is this existing Angular app; all components will be wired into its module/routing and kept building.
+- Original project apparently used Supabase (per the empty repo's `.env`); backend wiring may be needed later (unconfirmed).
+- User's component code likely exists only on their local machine; they may paste/upload files later.
+- Assumption: pages (About, Programs, Contact) will be filled with user-provided content and components; nav/routes already in place to receive them.
