@@ -13,8 +13,10 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         </a>
         <nav class="site-nav">
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-          <a routerLink="/about" routerLinkActive="active">About</a>
-          <a routerLink="/programs" routerLinkActive="active">Programs</a>
+          <a routerLink="/donate" routerLinkActive="active">Donate</a>
+          <a routerLink="/work-with-us" routerLinkActive="active">Work with us</a>
+          <a routerLink="/internships" routerLinkActive="active">Internships</a>
+          <a routerLink="/partners" routerLinkActive="active">Partners</a>
           <a routerLink="/contact" routerLinkActive="active">Contact</a>
         </nav>
       </header>
