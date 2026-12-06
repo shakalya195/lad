@@ -19,7 +19,8 @@
 
 - Framework: Angular.
 - Git blocked in workspace; external code must come via public URL or pasted/uploaded files.
-- Investigation concluded there is nothing to migrate: `ladfoundation` repo is empty (README with StackBlitz link, `.gitignore`, `.env` with two Supabase settings — not copied; workspace has its own). The user's other repo `lad` (updated same day, StackBlitz-created) turned out to be a mirror of this workspace itself, including these notes.
+- StackBlitz projects cannot be cloned: preview/export endpoints only serve a viewer shell, not source. Verified the user's link (`stackblitz-starters-hmgcwtkv`, "LADFoundation", Angular, edited recently) exists but is not retrievable; advised user to push it to GitHub from StackBlitz or download/paste files.
+- Investigation concluded there is nothing to migrate from GitHub: `ladfoundation` repo is empty (README with StackBlitz link, `.gitignore`, `.env` with two Supabase settings — not copied; workspace has its own). The user's other repo `lad` is a mirror of this workspace itself.
 - Unknown routes redirect to Home (wildcard route) instead of erroring.
 - App builds successfully; treat this shell as the base and add user components into existing routes.
 - No `.bolt/prompt` present.
@@ -27,5 +28,5 @@
 ## Open questions & assumptions
 
 - Original project apparently used Supabase (per the empty repo's `.env`); backend wiring may be needed later (unconfirmed).
-- User's component code likely exists only on their local machine; they may paste/upload files later.
+- User's component code likely exists only on their local machine or in the un-pushed StackBlitz project; they may push to GitHub or paste/upload files later.
 - Assumption: pages (About, Programs, Contact) will be filled with user-provided content and components; nav/routes already in place to receive them.
